@@ -101,6 +101,13 @@ end
 
 Self:RegisterEventHook("ADDON_LOADED", onAddonLoaded)
 
+MOUNTS_BY_SERVICE = {
+  auction = "Trader's Gilded Brutosaur",
+  transmog = "Grizzly Hills Packmaster",
+  repair = "Hearthkeeper's Wandering Caravan",
+  mail = "Hearthkeeper's Wandering Caravan",
+}
+
 MOUNTS_BY_USAGE = {
   DEFAULT = {
     DEFAULT = "Swift Razzashi Raptor",
@@ -343,11 +350,11 @@ BINDINGS = {
     {"ALT-H",                "TOGGLEUI", BT.COMMAND},
     {"ALT-CTRL-L",           "TOGGLEACTIONBARLOCK", BT.COMMAND},
     {"X",                    "SITORSTAND", BT.COMMAND},
-    {"SHIFT-X",              "MOUNT_BEAR", BT.MACRO},
-    {"CTRL-SHIFT-X",         "MOUNT_DINO", BT.MACRO},
+    {"SHIFT-X",              "SLACKHACKS_REPAIR_MOUNT", BT.COMMAND},
+    {"CTRL-SHIFT-X",         "SLACKHACKS_AUCTION_MOUNT", BT.COMMAND},
     {"ALT-X",                "SITORSTAND", BT.COMMAND},
     {"ALT-CTRL-X",           "TOGGLERUN", BT.COMMAND},
-    {"ALT-CTRL-SHIFT-X",     "Switch Flight Style"},
+    {"ALT-CTRL-SHIFT-X",     "SLACKHACKS_TRANSMOG_MOUNT", BT.COMMAND},
     {"ALT-CTRL-SHIFT-V",     "Recuperate"},
     {"ALT-CTRL-SHIFT-M",     "Switch Flight Style"},
     {"ALT-C",                "SLACKHACKS_BEST_MANA_POTION", BT.COMMAND},
@@ -368,7 +375,7 @@ BINDINGS = {
     {"SHIFT-DOWN",           "NONE", BT.COMMAND},
     {"SHIFT-ENTER",          "REPLY", BT.COMMAND},
     {"CTRL-ENTER",           "REPLY2", BT.COMMAND},
-    {"SHIFT-SPACE",          "SLACKHACKS_MOUNT", BT.COMMAND},
+    {"SHIFT-SPACE",          "SLACKHACKS_GENERAL_MOUNT", BT.COMMAND},
     {"SHIFT-HOME",           "SETVIEW1", BT.COMMAND},
     {"HOME",                 "SETVIEW2", BT.COMMAND},
     -- {"END",                  "SETVIEW3", BT.COMMAND},
@@ -491,7 +498,6 @@ BINDINGS = {
         {"CTRL-SPACE",       "Divine Steed"},
         {"BUTTON4",          "MOUSE4", BT.MACRO},
         {"BUTTON5",          "MOUSE5", BT.MACRO},
-        {"ALT-CTRL-SHIFT-X", "Contemplation"},
         {"SHIFT-G",          "TRINKETS", BT.MACRO},
 
         -- Quick Heals
@@ -652,7 +658,7 @@ BINDINGS = {
         {"BUTTON4",          "MOUSE4", BT.MACRO},
         {"SHIFT-SPACE",      "TRAVEL", BT.MACRO}, -- Travel Form, but only out of combat, otherwise Mount Form
         {"CTRL-SPACE",       "Wild Charge"},
-        {"CTRL-SHIFT-SPACE", "SLACKHACKS_MOUNT", BT.COMMAND},
+        {"CTRL-SHIFT-SPACE", "SLACKHACKS_GENERAL_MOUNT", BT.COMMAND},
         {"SHIFT-H",          "Dreamwalk"},
         {"1",                "Rejuvenation"},
         {"SHIFT-1",          "Rejuvenation"},

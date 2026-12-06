@@ -67,7 +67,9 @@ See [Config.Example.lua](./Config.Example.lua) for a commented client-specific C
 
 ## Static mounts
 
-[Config.Example.lua](./Config.Example.lua) shows `MOUNTS_BY_USAGE` with a global `DEFAULT` set and optional class sets. Each set has an optional `DEFAULT` and an ordered `RULES` list. A rule is `{ conditions, mount }`; every condition must match. Mounts can be names, mount journal IDs, or values from a custom ID table. Names are looked up in SlackHacks' built-in `MOUNT_IDS` table first, then by exact localized name in the mount journal. The **Mount** binding tries class rules in order, the class default, global rules in order, the global default, then a random favorite. Unusable or uncollected mounts are skipped; names not found in the journal are reported.
+[Config.Example.lua](./Config.Example.lua) shows `MOUNTS_BY_USAGE` with a global `DEFAULT` set and optional class sets. Each set has an optional `DEFAULT` and an ordered `RULES` list. A rule is `{ conditions, mount }`; every condition must match. Mounts can be names, mount journal IDs, or values from a custom ID table. Names are looked up in SlackHacks' built-in `MOUNT_IDS` table first, then by exact localized name in the mount journal. The **General Mount** binding tries class rules in order, the class default, global rules in order, the global default, then a random favorite. Unusable or uncollected mounts are skipped; names not found in the journal are reported.
+
+Define `MOUNTS_BY_SERVICE` with `auction`, `transmog`, `repair`, or `mail` values to use the corresponding utility-mount bindings. These values accept the same names or IDs as general mounts; if a configured mount is unavailable, the binding reports it instead of summoning a different mount. Static mounts are used when the Mounts module is disabled. Enabling the module replaces all static general and utility choices with its per-character settings and fallbacks. Rebind the former **Mount** action to **General Mount**, as the old action has been removed.
 
 Conditions include `FLYABLE`, `SUBMERGED`, and `MODIFIER` booleans; `IN_GROUP` (`"any"`, `"party"`, `"raid"`, or `"none"`); `TRANSMOG`, the exact name of the active saved outfit; and `SPEC`, the uppercase localized specialization name returned by `getSpecName()` (for example, `"PROTECTION"` in English). If the specialization is unavailable, the rule does not match. The Mounts module's conditions are also supported:
 
@@ -84,7 +86,7 @@ Conditions include `FLYABLE`, `SUBMERGED`, and `MODIFIER` booleans; `IN_GROUP` (
 | `equipment` | `{ [10] = true }` | Selected equipment-set IDs. |
 | `outfits` | `{ [20] = true }` | Selected transmog outfit IDs. |
 
-Within a selection table, enabled values are alternatives; separate conditions must all match. The separate Mounts module retains its own per-character settings.
+Within a selection table, enabled values are alternatives; separate conditions must all match.
 
 The previous `GROUND`, `FLYING`, and other usage-key format is no longer supported; convert existing static presets to ordered rules and defaults.
 

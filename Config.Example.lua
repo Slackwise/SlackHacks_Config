@@ -45,7 +45,7 @@ local function onPlayerEnteringWorld(eventName, isLogin, isReload)
 end
 Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
 
--- Static presets for the "Mount" binding. Rules are checked top to bottom;
+-- Static presets for the "General Mount" binding. Rules are checked top to bottom;
 -- all conditions in a rule must match. Use mount names or journal IDs.
 -- Optionally maintain your own mount ID list:
 -- local MY_MOUNTS = {
@@ -75,6 +75,15 @@ Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
 -- "any", "party", "raid", or "none"; FLYABLE, SUBMERGED, and MODIFIER are booleans.
 -- SPEC matches the uppercase localized specialization name returned by getSpecName().
 -- The Mounts module's condition tables also work; see the README for their keys.
+
+-- Static service mounts used by their corresponding bindings:
+-- MOUNTS_BY_SERVICE = {
+--   auction = "Trader's Gilded Brutosaur",
+--   transmog = "Grizzly Hills Packmaster",
+--   repair = "Traveler's Tundra Mammoth",
+--   mail = 2265,
+-- }
+-- When the Mounts module is enabled, its settings replace all static mount presets.
 
 -- Define this table to enable binding presets. Keep it unset if you do not want
 -- SlackHacks to apply static bindings automatically on specialization changes.
