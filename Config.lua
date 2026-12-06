@@ -128,15 +128,18 @@ MOUNTS_BY_USAGE = {
   },
   PALADIN = {
     -- Alliance themed
-    DEFAULT = "Highlord's Golden Charger",
+    DEFAULT = "Chaos-Forged Gryphon",
     RULES = {
       { { SUBMERGED = true, MODIFIER = true }, "Chaos-Forged Gryphon" },
       { { SUBMERGED = true }, "Sea Turtle" },
+      { { FLYABLE = false, TRANSMOG = "Alliance"}, "Highlord's Golden Charger" },
+      { { FLYABLE = false, TRANSMOG = "GREEN", SPEC = "PROTECTION" }, "Swift Razzashi Raptor" },
       { { FLYABLE = true, MODIFIER = true }, "Ashes of Al'ar" },
       { { FLYABLE = true, IN_GROUP = "any" }, "Algarian Stormrider" },
+      { { FLYABLE = false, TRANSMOG = "GREEN" }, "Swift Razzashi Raptor" },
+      { { IN_GROUP = "any" }, "Algarian Stormrider" },
       { { FLYABLE = true }, "Chaos-Forged Gryphon" },
       { { MODIFIER = true }, "Swift Razzashi Raptor" },
-      { { IN_GROUP = "any" }, "Algarian Stormrider" },
     },
     -- Alternate mount selections from the old usage-key format:
     -- ['GROUND_PASSENGER']  = MOUNT_IDS["Mekgineer's Chopper"],

@@ -62,6 +62,7 @@ Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
 --   PALADIN = {
 --     DEFAULT = "Chaos-Forged Gryphon",
 --     RULES = {
+--       { { SPEC = "PROTECTION", TRANSMOG = "Green" }, "Swift Razzashi Raptor" },
 --       { { TRANSMOG = "Green", FLYABLE = false }, "Swift Razzashi Raptor" },
 --       { { IN_GROUP = "any" }, MY_MOUNTS["Algarian Stormrider"] },
 --       { { SUBMERGED = true, MODIFIER = false }, 312 },
@@ -72,6 +73,7 @@ Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
 -- Order: class rules, class default, global rules, global default, random favorite.
 -- TRANSMOG matches the active saved outfit's exact name. IN_GROUP accepts
 -- "any", "party", "raid", or "none"; FLYABLE, SUBMERGED, and MODIFIER are booleans.
+-- SPEC matches the uppercase localized specialization name returned by getSpecName().
 -- The Mounts module's condition tables also work; see the README for their keys.
 
 -- Define this table to enable binding presets. Keep it unset if you do not want
