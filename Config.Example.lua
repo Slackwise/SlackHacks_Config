@@ -45,32 +45,34 @@ local function onPlayerEnteringWorld(eventName, isLogin, isReload)
 end
 Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
 
--- Legacy static mount presets. The legacy `mount()` action currently uses these
--- only for Slackwise; other users get Blizzard's random favorite instead.
--- Use mount journal IDs directly or names from SlackHacks' MOUNT_IDS table.
--- Choose mounts your characters have collected and can use.
+-- Static presets for the "Mount" binding. Rules are checked top to bottom;
+-- all conditions in a rule must match. Use mount names or journal IDs.
+-- Optionally maintain your own mount ID list:
+-- local MY_MOUNTS = {
+--   ["Algarian Stormrider"] = 1792,
+--   ["Sea Turtle"] = 312,
+-- }
 -- MOUNTS_BY_USAGE = {
 --   DEFAULT = {
---     GROUND = MOUNT_IDS["Swift Razzashi Raptor"],
---     FLYING = MOUNT_IDS["Ashes of Al'ar"],
---     WATER = MOUNT_IDS["Sea Turtle"],
---     GROUND_PASSENGER = MOUNT_IDS["Mekgineer's Chopper"],
---     FLYING_PASSENGER = MOUNT_IDS["Algarian Stormrider"],
---     GROUND_SHOWOFF = MOUNT_IDS["Swift Razzashi Raptor"],
---     FLYING_SHOWOFF = MOUNT_IDS["X-45 Heartbreaker"],
+--     DEFAULT = "Swift Razzashi Raptor",
+--     RULES = {
+--       { { FLYABLE = true }, "Ashes of Al'ar" },
+--     },
 --   },
---   -- Class-specific tables replace DEFAULT rather than merging with it, so
---   -- include every usage key. Classes without a table use DEFAULT.
---   MAGE = {
---     GROUND = MOUNT_IDS["Swift Razzashi Raptor"],
---     FLYING = MOUNT_IDS["Ashes of Al'ar"],
---     WATER = MOUNT_IDS["Sea Turtle"],
---     GROUND_PASSENGER = MOUNT_IDS["Mekgineer's Chopper"],
---     FLYING_PASSENGER = MOUNT_IDS["Algarian Stormrider"],
---     GROUND_SHOWOFF = MOUNT_IDS["Swift Razzashi Raptor"],
---     FLYING_SHOWOFF = MOUNT_IDS["X-45 Heartbreaker"],
+--   PALADIN = {
+--     DEFAULT = "Chaos-Forged Gryphon",
+--     RULES = {
+--       { { TRANSMOG = "Green", FLYABLE = false }, "Swift Razzashi Raptor" },
+--       { { IN_GROUP = "any" }, MY_MOUNTS["Algarian Stormrider"] },
+--       { { SUBMERGED = true, MODIFIER = false }, 312 },
+--       { { time = { night = true } }, "Ashes of Al'ar" },
+--     },
 --   },
 -- }
+-- Order: class rules, class default, global rules, global default, random favorite.
+-- TRANSMOG matches the active saved outfit's exact name. IN_GROUP accepts
+-- "any", "party", "raid", or "none"; FLYABLE, SUBMERGED, and MODIFIER are booleans.
+-- The Mounts module's condition tables also work; see the README for their keys.
 
 -- Define this table to enable binding presets. Keep it unset if you do not want
 -- SlackHacks to apply static bindings automatically on specialization changes.

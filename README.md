@@ -53,6 +53,41 @@ Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
 
 You can register additional callbacks for other game events in `Config.lua`. Keep handlers lightweight, especially for events that fire frequently.
 
+### Useful helpers
+
+The `setfenv(1, _G.SlackHacks)` line makes SlackHacks helpers and WoW globals available directly:
+
+- `isRetail()`, `isForever()`, `isClassic()`, and `isRetailOrForever()` identify the current client.
+- `getGameType()` returns `"RETAIL"`, `"FOREVER"`, `"CLASSIC"`, or `"UNKNOWN"`; `getClassName()` returns the player's class token, and `getSpecName()` returns an uppercase specialization name or `nil`.
+- `ensureCVar(name, value)` sets a CVar only when its current value differs, returning `true` if it already matched. Check `GetCVar(name) ~= nil` before setting CVars that may be unsupported on a client.
+- `bool2int(value)` converts a boolean to `1` or `0`; `ensureLogging()` enables combat logging if necessary.
+- `multilineTrim(text)` removes surrounding whitespace and indentation from multiline macro text.
+
+See [Config.Example.lua](./Config.Example.lua) for a commented client-specific CVar example.
+
+## Static mounts
+
+[Config.Example.lua](./Config.Example.lua) shows `MOUNTS_BY_USAGE` with a global `DEFAULT` set and optional class sets. Each set has an optional `DEFAULT` and an ordered `RULES` list. A rule is `{ conditions, mount }`; every condition must match. Mounts can be names, mount journal IDs, or values from a custom ID table. Names are looked up in SlackHacks' built-in `MOUNT_IDS` table first, then by exact localized name in the mount journal. The **Mount** binding tries class rules in order, the class default, global rules in order, the global default, then a random favorite. Unusable or uncollected mounts are skipped; names not found in the journal are reported.
+
+Conditions include `FLYABLE`, `SUBMERGED`, and `MODIFIER` booleans; `IN_GROUP` (`"any"`, `"party"`, `"raid"`, or `"none"`); and `TRANSMOG`, the exact name of the active saved outfit. The Mounts module's conditions are also supported:
+
+| Key | Example | Meaning |
+| --- | --- | --- |
+| `flight` | `{ flyable = true, nonflyable = true }` | Selected flight states; use this or `FLYABLE`, not both. |
+| `swimming` | `true` | The player is swimming. |
+| `location` | `{ dungeon = true, raid = true }` | Delve, dungeon, raid, arena, or battleground. |
+| `group` | `{ party = true, raid = true, allGuild = true }` | Party or raid; `allGuild` additionally requires all members in your guild. |
+| `pvp` | `{ flagged = true, warmode = true }` | PvP flagged or War Mode enabled. |
+| `weather` | `{ clear = true, rain = true, snow = true, sandstorm = true }` | Selected weather states when available. |
+| `time` | `{ morning = true, midday = true, evening = true, night = true }` | Selected server-time periods. |
+| `specializations` | `{ [101] = true }` | Selected specialization IDs. |
+| `equipment` | `{ [10] = true }` | Selected equipment-set IDs. |
+| `outfits` | `{ [20] = true }` | Selected transmog outfit IDs. |
+
+Within a selection table, enabled values are alternatives; separate conditions must all match. The separate Mounts module retains its own per-character settings.
+
+The previous `GROUND`, `FLYING`, and other usage-key format is no longer supported; convert existing static presets to ordered rules and defaults.
+
 ## Add static bindings
 
 To enable static keybinding presets, define a `BINDINGS` table in `Config.lua`. Binding types are available through `BT`; presets can be organized by game, class, and specialization:
