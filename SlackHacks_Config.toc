@@ -1,6 +1,6 @@
 ## Interface: 16001, 120107
 ## Title: SlackHacks: Config
-## Notes: A statically defined override personal config driven by code.
+## Notes: A statically defined config and binding repository for SlackHacks.
 ## IconTexture: Interface\AddOns\SlackHacks\Assets\SlackHacks.png
 ## AddonCompartmentFunc: SlackHacks_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: SlackHacks_OnAddonCompartmentEnter
@@ -9,6 +9,5 @@
 ## Version: 1
 ## X-Website: https://github.com/Slackwise/SlackHacks
 ## X-Feedback: https://github.com/Slackwise
-## SavedVariables: SlackHacksDB
-## OptionalDeps: Auctionator, Auctionator_PriceHistoryTrends
-Slackwise.lua
+## Dependencies: SlackHacks
+Config.lua

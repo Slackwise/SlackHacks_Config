@@ -1,16 +1,7 @@
--- These are my personal configs.
--- They only load for me, so don't worry about 'em.
-
-
 -- Change implicit global scope to our addon "namespace":
 setfenv(1, _G.SlackHacks)
 
-if not isSlackwise() then
-  -- Cancel loading personal configs and binding presets for other users.
-  return -- Does not impact loading subsequent files, though!
-end
-
-SLACKWISE_CONFIG = {
+local STATIC_CONFIG = {
   global = {
     logs = {
       logPurgeEnabled = true,
@@ -52,10 +43,11 @@ SLACKWISE_CONFIG = {
   },
 }
 
---- Set personal CVars, enabling all supported combat text on non-Retail clients.
-function setSlackwiseCvars()
-  if not isSlackwise() then return end
-
+--- Apply CVar preferences when the player enters the world.
+---@param eventName string Event name.
+---@param isLogin boolean Whether this is a login.
+---@param isReload boolean Whether this is a UI reload.
+local function onPlayerEnteringWorld(eventName, isLogin, isReload)
   local retail = isRetail()
   local enableRetail = bool2int(retail)
   -- Lua treats 0 as truthy; negate the boolean before converting it to a CVar value.
@@ -97,18 +89,17 @@ function setSlackwiseCvars()
   end
 end
 
---- Merge personal configuration overrides from `SLACKWISE_CONFIG` into the addon DB.
-function setSlackwiseOptions()
-  if not isSlackwise() then return end
-  applyCustomConfig(SLACKWISE_CONFIG)
+Self:RegisterEventHook("PLAYER_ENTERING_WORLD", onPlayerEnteringWorld)
+
+--- Apply static configuration after the dependent config addon has loaded.
+---@param eventName string Event name.
+---@param loadedAddonName string Name of the addon that loaded.
+local function onAddonLoaded(eventName, loadedAddonName)
+  if loadedAddonName ~= "SlackHacks_Config" then return end
+  Self:ApplyConfig(STATIC_CONFIG)
 end
 
--- Register myself in the shared CustomConfigs lookup table (see CustomConfigs.lua).
-CustomConfigs["Slackwise#1121"] = {
-  config = SLACKWISE_CONFIG,
-  setCvars = setSlackwiseCvars,
-  setOptions = setSlackwiseOptions,
-}
+Self:RegisterEventHook("ADDON_LOADED", onAddonLoaded)
 
 MOUNTS_BY_USAGE = {
   DEFAULT = {
